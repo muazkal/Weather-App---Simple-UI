@@ -2,6 +2,8 @@ const locationSearchInput = document.querySelector('#locationSearchInput');
 const searchButton = document.querySelector('#searchButton');
 const searchError = document.querySelector('.searchError');
 
+const apiKey = process.env.WEATHER_API_KEY
+
 // Initialize search input value
 let locationSearch;
 
@@ -46,7 +48,7 @@ searchButton.addEventListener("click", async (event) => {
 // Get current weather information api
 async function getCurrentWeatherInfo(location) {
     try {
-        const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=9163248c1e0e484ca79192951260403&q=${location}&aqi=no`)
+        const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=${apiKey}=${location}&aqi=no`)
 
         // Invalid search error-handling
         if (!response.ok) {
@@ -64,7 +66,7 @@ async function getCurrentWeatherInfo(location) {
 // Get forecast weather information api
 async function getForecastWeatherInfo(location) {
     try {
-        const response = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=9163248c1e0e484ca79192951260403&q=${location}&days=1&aqi=no&alerts=no`)
+        const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=${apiKey}=${location}&days=1&aqi=no&alerts=no`)
 
         // Invalid search error-handling
         if (!response.ok) {
@@ -82,7 +84,7 @@ async function getForecastWeatherInfo(location) {
 // Get location date and time information api
 async function getRealLocationTime(location) {
     try {
-        const response = await fetch(`https://api.weatherapi.com/v1/timezone.json?key=9163248c1e0e484ca79192951260403&q=${location}`)
+        const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=${apiKey}=${location}`)
 
         // Invalid search error-handling
         if (!response.ok) {
